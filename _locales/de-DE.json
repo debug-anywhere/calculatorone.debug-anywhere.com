@@ -1,0 +1,88 @@
+{
+  "common": {
+    "language": "Sprache",
+    "guides": "Anleitungen",
+    "support": "Support (Englisch)",
+    "privacy": "Datenschutz (Englisch)",
+    "terms": "Nutzungsbedingungen (Englisch)",
+    "download": "Im App Store laden",
+    "backup": "Verschlüsselte Archive exportieren und wiederherstellen (Englisch)"
+  },
+  "home": {
+    "title": "Private Fotos mit Taschenrechner und PIN schützen",
+    "description": "Speichere Fotos, Videos und Dateien in einem verschlüsselten Tresor auf deinem Gerät. Verwende eine sechsstellige PIN oder aktiviere Face ID für den Haupttresor. Ein Privela-Konto ist nicht nötig.",
+    "calculator_cta": "Taschenrechner einrichten",
+    "gallery_alt": "Private Alben in Privela",
+    "summary": "Richte den Taschenrechner ein, importiere Live Photos oder übertrage einen Tresor auf ein neues iPhone."
+  },
+  "guides": {
+    "calculator-photo-vault": {
+      "label": "Taschenrechner einrichten",
+      "title": "So schützt du iPhone-Fotos mit einer eigenen PIN",
+      "lead": "Wähle den Taschenrechner als Startbildschirm. Öffne deinen Tresor mit der sechsstelligen PIN und der Gleich-Taste.",
+      "caption": "Taschenrechner-Startbildschirm in Privela",
+      "sections": [
+        [
+          "Taschenrechner aktivieren",
+          [
+            "Öffne Privela und richte deine sechsstellige PIN ein. Gehe zu Einstellungen → Erscheinungsbild → Startbildschirm.",
+            "Wähle Taschenrechner und tippe auf Anwenden. Beim nächsten Sperren erscheint der Taschenrechner.",
+            "Gib die sechs Ziffern ein und tippe auf =. Halte das Display gedrückt, um Hilfe zur Entsperrung oder die aktivierten Face-ID-Optionen zu sehen."
+          ]
+        ],
+        [
+          "Importierte Fotos prüfen",
+          "Öffne ein Album, tippe auf + und importiere Fotos aus der Fotos-App. Öffne die importierte Kopie zur Kontrolle. Das Original bleibt in der Fotos-App."
+        ]
+      ]
+    },
+    "import-live-photos": {
+      "label": "Live Photos importieren",
+      "title": "So importierst du Live Photos mit Bewegung",
+      "lead": "Importiere das Live Photo direkt aus der Fotos-App und halte es in der Vorschau von Privela gedrückt.",
+      "caption": "Das Live-Symbol in der Vorschau von Privela",
+      "sections": [
+        [
+          "Importieren und abspielen",
+          [
+            "Öffne in Privela ein Album, tippe auf + und wähle den Import aus der Fotos-App.",
+            "Wähle ein Live Photo und erlaube den Zugriff darauf, falls iOS danach fragt.",
+            "Öffne das Foto mit dem Live-Symbol und halte das Bild gedrückt, um es abzuspielen."
+          ]
+        ],
+        [
+          "Bearbeitung rückgängig machen",
+          "Nach dem Speichern einer Bearbeitung wird ein Standbild angezeigt. Öffne zum Wiederherstellen der Bewegung den Editor erneut und wähle „Auf Original zurücksetzen“."
+        ],
+        [
+          "Wenn das Foto unbewegt bleibt",
+          "Prüfe die Wiedergabe in der Fotos-App und importiere das Bild von dort. Andere Apps geben möglicherweise nur das Standbild weiter. Behalte das Original bis zur Kontrolle in Privela."
+        ]
+      ]
+    },
+    "transfer-private-vault": {
+      "label": "Tresor auf ein neues iPhone übertragen",
+      "title": "So überträgst du einen privaten Tresor auf ein neues iPhone",
+      "lead": "Übertrage deinen Tresor im selben vertrauenswürdigen WLAN. Ein Upload in iCloud ist dafür nicht nötig.",
+      "caption": "Die Übertragung startet in den Einstellungen beider Geräte",
+      "sections": [
+        [
+          "Beide Geräte vorbereiten",
+          "Installiere Privela auf dem neuen iPhone. Verbinde beide Geräte mit demselben vertrauenswürdigen WLAN, öffne Privela und entsperre den Tresor. Das Senden erfordert Pro, der Empfang ist kostenlos."
+        ],
+        [
+          "Über WLAN senden und empfangen",
+          [
+            "Öffne auf dem alten iPhone Einstellungen → Backup & Geräte-Migration → Tresor auf ein anderes Gerät übertragen. Wähle das Senden und erstelle den QR-Code.",
+            "Wähle auf dem neuen Gerät den Empfang und scanne den Code. Überprüfe Anzahl, Größe und freien Speicher, bevor du bestätigst.",
+            "Öffne nach dem Transfer den Ziel-Tresor und prüfe die Alben sowie einige Fotos und Videos, bevor du Inhalte auf dem alten Gerät entfernst."
+          ]
+        ],
+        [
+          "Wenn keine Verbindung möglich ist",
+          "Vergewissere dich, dass beide Geräte dasselbe WLAN nutzen und Zugriff auf das lokale Netzwerk haben. Alternativ kannst du ein verschlüsseltes Archiv verwenden."
+        ]
+      ]
+    }
+  }
+}

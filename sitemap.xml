@@ -1,14 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://calculatorone.debug-anywhere.com/</loc></url>
-  <url><loc>https://calculatorone.debug-anywhere.com/support.html</loc></url>
-  <url><loc>https://calculatorone.debug-anywhere.com/privacy.html</loc></url>
-  <url><loc>https://calculatorone.debug-anywhere.com/terms.html</loc></url>
   <url><loc>https://calculatorone.debug-anywhere.com/guides/calculator-photo-vault/</loc></url>
   <url><loc>https://calculatorone.debug-anywhere.com/guides/import-live-photos/</loc></url>
   <url><loc>https://calculatorone.debug-anywhere.com/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/zh-hans/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/zh-hans/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/zh-hans/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/zh-hans/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/zh-hant/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/zh-hant/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/zh-hant/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/zh-hant/guides/transfer-private-vault/</loc></url>
   <url><loc>https://calculatorone.debug-anywhere.com/ja/</loc></url>
-  <url><loc>https://calculatorone.debug-anywhere.com/es-mx/</loc></url>
   <url><loc>https://calculatorone.debug-anywhere.com/ja/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ja/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ja/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ko/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ko/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ko/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ko/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/es-mx/</loc></url>
   <url><loc>https://calculatorone.debug-anywhere.com/es-mx/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/es-mx/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/es-mx/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/pt-br/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/pt-br/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/pt-br/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/pt-br/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/de-de/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/de-de/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/de-de/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/de-de/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ar-sa/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ar-sa/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ar-sa/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ar-sa/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ru/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ru/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ru/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ru/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/support.html</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/privacy.html</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/terms.html</loc></url>
 </urlset>

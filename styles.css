@@ -175,3 +175,44 @@ h1 { max-width: 700px; margin: 0; font-size: clamp(48px, 7vw, 86px); }
   .cta, .footer-row { align-items: flex-start; flex-direction: column; }
   .document { width: 100%; padding: 28px 22px; }
 }
+
+.guide-nav, .language-links, .guide-read { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.guide-nav a, .language-links a { text-underline-offset: .22em; }
+.language-links [aria-current="page"] { color: var(--ink); font-weight: 700; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.guide-grid a { display: block; min-height: 120px; padding: 20px; border: 1px solid var(--line); text-decoration: none; }
+.guide-grid a:hover, .guide-grid a:focus-visible { border-color: var(--blue); }
+.guide-grid strong, .guide-grid span { display: block; }
+.guide-grid span { margin-top: 8px; color: var(--muted); }
+.guide { padding-block: clamp(36px, 8vw, 96px); }
+.guide-heading { max-width: 760px; margin-bottom: 36px; }
+.guide-heading h1 { margin: 0 0 18px; font-size: clamp(34px, 6vw, 64px); overflow-wrap: break-word; }
+.guide-lead { max-width: 62ch; color: var(--muted); font-size: 19px; }
+.guide-body { display: grid; grid-template-columns: minmax(0, 680px) minmax(180px, 270px); gap: clamp(24px, 6vw, 80px); align-items: start; }
+.guide-body h2 { margin: 24px 0 10px; font-size: clamp(23px, 3vw, 31px); }
+.guide-body h2:first-child { margin-top: 0; }
+.guide-body li { margin-bottom: 12px; }
+.guide-body li, .guide-body p { max-width: 66ch; }
+.guide-body a:not(.button), .localized-summary a { color: #0059ad; text-underline-offset: .22em; }
+.guide-figure { margin: 0; max-width: 270px; }
+.guide-figure img { width: 100%; height: auto; border-radius: 18px; }
+.guide-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.guide-download { margin: 26px 0; }
+.guide-download .button.primary { color: var(--white); background: #005bbd; border-color: #005bbd; }
+.localized-summary h2 { font-size: clamp(28px, 5vw, 46px); }
+.hero .actions .button { white-space: normal; }
+.hero-visual img, .shots img { height: auto; }
+#guides { scroll-margin-top: 75px; }
+@media (max-width: 700px) {
+  .guide-body { grid-template-columns: 1fr; }
+  .guide-figure { margin-inline: auto; }
+  .nav { gap: 12px; }
+  .guide-nav { gap: 8px 12px; }
+  .guide-nav a { font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .links a.guide-link { display: inline; }
+  .links { gap: 14px; }
+  .hero-grid { padding-top: 48px; }
+  .hero h1 { overflow-wrap: anywhere; }
+}

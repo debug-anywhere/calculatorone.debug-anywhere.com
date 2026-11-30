@@ -1,0 +1,88 @@
+{
+  "common": {
+    "language": "Idioma",
+    "guides": "Guías de Privela",
+    "support": "Ayuda (en inglés)",
+    "privacy": "Privacidad (en inglés)",
+    "terms": "Términos (en inglés)",
+    "download": "Descargar en App Store",
+    "backup": "Cómo exportar y restaurar un archivo cifrado (en inglés)"
+  },
+  "home": {
+    "title": "Oculta fotos en tu iPhone con una calculadora y PIN",
+    "description": "Guarda fotos y videos en una bóveda cifrada en tu dispositivo. Usa una calculadora con un PIN independiente. No necesitas crear una cuenta de Privela.",
+    "calculator_cta": "Cómo configurar la calculadora",
+    "gallery_alt": "Lista de álbumes privados en Privela",
+    "summary": "Configura la calculadora, importa Live Photos o transfiere tu bóveda a un iPhone nuevo. La pantalla de inicio con calculadora está incluida en el plan gratuito."
+  },
+  "guides": {
+    "calculator-photo-vault": {
+      "label": "Configurar la calculadora",
+      "title": "Cómo proteger fotos en el iPhone con un PIN independiente",
+      "lead": "Elige la calculadora como pantalla de inicio. Escribe el PIN de seis dígitos de tu bóveda y toca igual para abrir tus álbumes privados.",
+      "caption": "Pantalla de inicio con calculadora de Privela",
+      "sections": [
+        [
+          "Activa la calculadora",
+          [
+            "Abre Privela y configura el PIN de seis dígitos. Ve a Configuración → Apariencia → Pantalla de inicio.",
+            "Selecciona Calculadora y toca Aplicar. La calculadora aparecerá la próxima vez que se bloquee la app.",
+            "Escribe los seis dígitos y toca =. Mantén presionada la pantalla de la calculadora para ver la ayuda o las opciones de Face ID si lo activaste."
+          ]
+        ],
+        [
+          "Importa y revisa tus fotos",
+          "Abre un álbum, toca + y elige importar desde Fotos. Revisa la copia en Privela antes de decidir qué hacer con el original. Importar no elimina el original de Fotos."
+        ]
+      ]
+    },
+    "import-live-photos": {
+      "label": "Importar Live Photos",
+      "title": "Cómo importar Live Photos sin perder el movimiento",
+      "lead": "Importa una Live Photo directamente desde Fotos. Mantén presionada la imagen en el visor de Privela para reproducirla.",
+      "caption": "Indicador Live en el visor de fotos de Privela",
+      "sections": [
+        [
+          "Importa y reproduce",
+          [
+            "Abre un álbum en Privela, toca + y elige importar desde Fotos.",
+            "Selecciona una Live Photo y permite el acceso a esa foto si iOS lo solicita.",
+            "Abre la imagen con el indicador Live y mantenla presionada para verla en movimiento."
+          ]
+        ],
+        [
+          "Edita y vuelve al original",
+          "Al guardar la edición, se muestra una foto fija. Para recuperar el movimiento, vuelve a abrir el editor y elige Volver al original."
+        ],
+        [
+          "Si la foto se importó como imagen fija",
+          "Confirma que la original se reproduce en Fotos y vuelve a importarla directamente desde ahí. Es posible que otras apps compartan solo una imagen fija. Comprueba que se reproduzca en Privela antes de eliminar el original."
+        ]
+      ]
+    },
+    "transfer-private-vault": {
+      "label": "Transferir a un iPhone nuevo",
+      "title": "Cómo transferir una bóveda privada a un iPhone nuevo",
+      "lead": "Transfiere tu bóveda por la misma red Wi‑Fi de confianza, sin subirla a iCloud.",
+      "caption": "Empieza en los ajustes de Privela en los dos dispositivos",
+      "sections": [
+        [
+          "Prepara los dos iPhone",
+          "Instala Privela en el iPhone nuevo. Conecta los dos dispositivos a la misma red Wi‑Fi de confianza y deja la app abierta y desbloqueada en ambos. Enviar requiere Pro; recibir es gratis."
+        ],
+        [
+          "Envía y recibe por Wi‑Fi",
+          [
+            "En el iPhone anterior, ve a Configuración → Copia de seguridad y migración → Transferir bóveda a otro dispositivo. Elige enviar y genera el código QR.",
+            "En el iPhone nuevo, elige recibir y escanea el código. Revisa la cantidad de elementos, el tamaño y el espacio disponible antes de confirmar.",
+            "Al terminar, abre la bóveda de destino y comprueba los álbumes y algunas fotos y videos antes de borrar contenido del teléfono anterior."
+          ]
+        ],
+        [
+          "Si los iPhone no se conectan",
+          "Comprueba que estén conectados a la misma red Wi‑Fi y que ambos tengan permiso para acceder a la red local. También puedes transferir tus datos con un archivo cifrado."
+        ]
+      ]
+    }
+  }
+}

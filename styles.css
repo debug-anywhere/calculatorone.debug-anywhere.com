@@ -58,7 +58,6 @@ img { display: block; max-width: 100%; }
 .eyebrow { margin: 0 0 14px; color: var(--orange); font-size: 14px; font-weight: 700; text-transform: uppercase; }
 h1, h2, h3 { letter-spacing: 0; line-height: 1.12; }
 h1 { max-width: 700px; margin: 0; font-size: clamp(48px, 7vw, 86px); }
-html[lang="es-MX"] .hero h1 { font-size: clamp(2rem, calc(.25rem + 4vw), 3.5rem); }
 .hero-copy { max-width: 570px; margin: 24px 0 0; color: #b9bec2; font-size: 20px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .button {
@@ -216,4 +215,48 @@ html[lang="es-MX"] .hero h1 { font-size: clamp(2rem, calc(.25rem + 4vw), 3.5rem)
   .links { gap: 14px; }
   .hero-grid { padding-top: 48px; }
   .hero h1 { overflow-wrap: anywhere; }
+}
+
+.localized-home .hero h1 {
+  font-size: clamp(2rem, calc(.25rem + 4vw), 3.5rem);
+  overflow-wrap: break-word;
+}
+.store-note { max-width: 55ch; margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
+.hero .store-note { color: #b9bec2; }
+.nav-actions { display: flex; align-items: center; justify-content: flex-end; gap: clamp(8px, 2vw, 24px); }
+.locale-picker { position: relative; flex: none; }
+.locale-picker summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 8px;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.locale-picker summary::-webkit-details-marker { display: none; }
+.locale-picker summary::after { content: "▾"; }
+.locale-picker .language-links {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 100%;
+  width: min(20rem, calc(100vw - 28px));
+  max-height: calc(100svh - 72px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 10px 26px rgba(0,0,0,.24);
+}
+.locale-picker .language-links a { display: grid; align-items: center; min-height: 44px; padding-inline: 8px; }
+.site-footer .language-links { min-width: 0; }
+.site-footer .footer-links { flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  .nav-actions .guide-nav a[href="/support.html"] { display: none; }
 }

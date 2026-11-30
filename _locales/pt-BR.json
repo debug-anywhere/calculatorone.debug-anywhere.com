@@ -1,0 +1,88 @@
+{
+  "common": {
+    "language": "Idioma",
+    "guides": "Guias",
+    "support": "Suporte (em inglês)",
+    "privacy": "Privacidade (em inglês)",
+    "terms": "Termos (em inglês)",
+    "download": "Baixar na App Store",
+    "backup": "Como exportar e restaurar um arquivo criptografado (em inglês)"
+  },
+  "home": {
+    "title": "Proteja suas fotos com uma calculadora e um PIN",
+    "description": "Guarde fotos, vídeos e arquivos em um cofre criptografado no dispositivo. Use seu PIN de seis dígitos ou ative o Face ID para o cofre principal. Não é preciso criar uma conta Privela.",
+    "calculator_cta": "Configurar a calculadora",
+    "gallery_alt": "Lista de álbuns privados no Privela",
+    "summary": "Configure a tela de bloqueio, importe Live Photos ou transfira seu cofre para outro iPhone."
+  },
+  "guides": {
+    "calculator-photo-vault": {
+      "label": "Configurar a calculadora",
+      "title": "Como bloquear fotos do iPhone com um PIN separado",
+      "lead": "Escolha a calculadora como tela inicial do Privela. Digite o PIN do cofre e toque em igual para abrir seus álbuns.",
+      "caption": "Tela inicial com calculadora no Privela",
+      "sections": [
+        [
+          "Ative a calculadora",
+          [
+            "Abra o Privela e defina um PIN de seis dígitos. Em Ajustes, vá à seção de aparência e abra a opção de tela inicial.",
+            "Selecione Calculadora e toque em Aplicar. A calculadora aparece na próxima vez que o Privela for bloqueado.",
+            "Digite os seis dígitos e toque em =. Toque e segure o visor para obter ajuda ou acessar o Face ID, se estiver ativado."
+          ]
+        ],
+        [
+          "Importe e confira suas fotos",
+          "Abra um álbum, toque em + e escolha importar do app Fotos. Abra a cópia importada antes de decidir o que fazer com o original, que permanece no app Fotos."
+        ]
+      ]
+    },
+    "import-live-photos": {
+      "label": "Importar Live Photos",
+      "title": "Como importar Live Photos sem perder o movimento",
+      "lead": "Importe a Live Photo diretamente do app Fotos e mantenha a imagem pressionada no Privela para reproduzi-la.",
+      "caption": "Selo de Live Photo na visualização do Privela",
+      "sections": [
+        [
+          "Importe e reproduza",
+          [
+            "Abra um álbum no Privela, toque em + e escolha importar do app Fotos.",
+            "Selecione uma Live Photo e permita o acesso à foto se o iOS solicitar.",
+            "Abra o item com o selo Live e mantenha a imagem pressionada para ver o movimento."
+          ]
+        ],
+        [
+          "Edite e volte ao original",
+          "A versão editada aparece como foto estática. Para recuperar o movimento, reabra o editor e selecione Reverter ao Original."
+        ],
+        [
+          "Se a foto estiver parada",
+          "Confira se a imagem original tem movimento no app Fotos e importe-a diretamente de lá. Outros apps podem compartilhar só uma imagem estática. Verifique o resultado antes de mexer no original."
+        ]
+      ]
+    },
+    "transfer-private-vault": {
+      "label": "Transferir para outro iPhone",
+      "title": "Como transferir um cofre privado para outro iPhone",
+      "lead": "Envie o cofre pela mesma rede Wi‑Fi confiável, sem enviá-lo para o iCloud.",
+      "caption": "Inicie a migração nos ajustes do Privela dos dois aparelhos",
+      "sections": [
+        [
+          "Prepare os aparelhos",
+          "Instale o Privela no novo iPhone, conecte os dois aparelhos à mesma rede Wi‑Fi confiável e mantenha o app aberto e desbloqueado. O envio requer Pro; o recebimento é gratuito."
+        ],
+        [
+          "Envie e receba o cofre",
+          [
+            "No iPhone antigo, abra Ajustes → Backup e migração de dispositivo → Transferir cofre para outro dispositivo. Escolha enviar e gere o código QR.",
+            "No novo iPhone, abra a opção de receber e leia o código. Confira a quantidade de itens, o tamanho e o espaço disponível antes de confirmar.",
+            "Ao terminar, confira os álbuns e abra algumas fotos e alguns vídeos antes de remover conteúdo do aparelho antigo."
+          ]
+        ],
+        [
+          "Se os aparelhos não se conectarem",
+          "Verifique se ambos estão na mesma rede Wi‑Fi e se o acesso à rede local está permitido nos dois. Como alternativa, use um arquivo criptografado."
+        ]
+      ]
+    }
+  }
+}

@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://calculatorone.debug-anywhere.com/</loc></url>
-  <url><loc>https://calculatorone.debug-anywhere.com/privacy.html</loc></url>
   <url><loc>https://calculatorone.debug-anywhere.com/support.html</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/privacy.html</loc></url>
   <url><loc>https://calculatorone.debug-anywhere.com/terms.html</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/guides/import-live-photos/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/guides/transfer-private-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ja/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/es-mx/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/ja/guides/calculator-photo-vault/</loc></url>
+  <url><loc>https://calculatorone.debug-anywhere.com/es-mx/guides/calculator-photo-vault/</loc></url>
 </urlset>

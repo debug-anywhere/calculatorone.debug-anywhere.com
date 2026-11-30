@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory(prefix="privela-site-locales-qa-") as folder:
         def log_message(self, *args):
             pass
         def translate_path(self, path):
-            if path == "/locale-qa":
+            if path.split("?", 1)[0] == "/locale-qa":
                 return str(qa / "test.html")
             return super().translate_path(path)
     with http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(root))) as server:
@@ -66,9 +66,10 @@ with tempfile.TemporaryDirectory(prefix="privela-site-locales-qa-") as folder:
         for width, height in [(320, 700), (390, 844), (768, 1024), (1024, 768), (1280, 800)]:
             frames = [f'<iframe src="{path}" style="width:{width}px;height:{height}px;border:0"></iframe>' for path in paths]
             (qa / "test.html").write_text("<!doctype html><pre id='metrics'></pre>" + "".join(frames) + script)
-            dom = subprocess.run([chrome, "--headless", "--no-first-run", "--disable-background-networking", "--disable-gpu", f"--user-data-dir={qa / 'profile'}", "--virtual-time-budget=8000", "--dump-dom", f"http://127.0.0.1:{server.server_port}/locale-qa"], capture_output=True, text=True, check=True, timeout=35).stdout
+            dom = subprocess.run([chrome, "--headless", "--no-first-run", "--disable-background-networking", "--disable-gpu", f"--user-data-dir={qa / 'profile'}", "--virtual-time-budget=8000", "--dump-dom", f"http://127.0.0.1:{server.server_port}/locale-qa?viewport={width}x{height}"], capture_output=True, text=True, check=True, timeout=35).stdout
             rows = json.loads(re.search(r'<pre id="metrics">(.*?)</pre>', dom).group(1))
             assert len(rows) == len(paths)
+            assert all(row["width"] == width and row["expectedHeight"] == height for row in rows), (width, height)
             for row in rows:
                 rtl = row["path"].startswith("/ar-sa/")
                 checks = {

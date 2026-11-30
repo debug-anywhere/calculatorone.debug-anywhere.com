@@ -60,9 +60,9 @@ def verify(base):
         assert len(page.attrs("details", **{"class": "locale-picker"})) == 1, url
         menu = [link for link in page.attrs("a") if "lang" in link and "hreflang" in link]
         assert Counter((link["lang"], link["hreflang"], link["href"]) for link in menu) == Counter({
-            (key, key, target): 2 for key, target in expected.items()
+            (key, key, target): 1 for key, target in expected.items()
         }), url
-        assert [link["href"] for link in menu if link.get("aria-current") == "page"] == [url, url], url
+        assert [link["href"] for link in menu if link.get("aria-current") == "page"] == [url], url
         links = page.attrs("a")
         if not topic:
             assert "guides" in page.ids(), url

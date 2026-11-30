@@ -89,11 +89,9 @@ def image(asset, height, sizes, alt, *, priority=False):
     )
 
 
-def common_footer(locale, page, common):
-    language = escape(common["language"])
+def common_footer(common):
     return f"""<footer class="site-footer"><div class="footer-row shell">
   <span>© 2026 Privela</span>
-  <nav class="language-links" aria-label="{language}">{language_links(locale, page)}</nav>
   <div class="footer-links"><a href="/privacy.html" hreflang="en">{escape(common["privacy"])}</a><a href="/terms.html" hreflang="en">{escape(common["terms"])}</a><a href="/support.html" hreflang="en">{escape(common["support"])}</a></div>
 </div></footer>"""
 
@@ -132,7 +130,7 @@ def document(locale, page, data, title, description, body):
   </div>
 </div></header>
 {body}
-{common_footer(locale, page, common)}
+{common_footer(common)}
 </body>
 </html>
 """
@@ -222,13 +220,6 @@ def english_metadata(page, source):
                             source, count=1)
     if count != 1:
         raise ValueError(f"Cannot locate English header in {path('en', page)}")
-    nav = f'<nav class="language-links" aria-label="Language">{language_links("en", page)}</nav>'
-    source, count = re.subn(
-        r'(<span>© 2026 Privela</span>)(?:<nav class="language-links"[^>]*>.*?</nav>)?',
-        lambda match: match[1] + nav, source, count=1, flags=re.S,
-    )
-    if count != 1:
-        raise ValueError(f"Cannot locate English footer in {path('en', page)}")
     if page:
         source = source.replace('class="guide-nav"><a href="/guides/calculator-photo-vault/">',
                                 'class="guide-nav"><a href="/#guides">')

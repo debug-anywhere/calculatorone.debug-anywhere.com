@@ -254,7 +254,6 @@ h1 { max-width: 700px; margin: 0; font-size: clamp(48px, 7vw, 86px); }
   box-shadow: 0 10px 26px rgba(0,0,0,.24);
 }
 .locale-picker .language-links a { display: grid; align-items: center; min-height: 44px; padding-inline: 8px; }
-.site-footer .language-links { min-width: 0; }
 .site-footer .footer-links { flex-wrap: wrap; }
 
 @media (max-width: 560px) {

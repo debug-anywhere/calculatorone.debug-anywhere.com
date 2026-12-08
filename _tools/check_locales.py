@@ -6,11 +6,18 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from html.parser import HTMLParser
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from urllib.request import urlopen
 from xml.etree import ElementTree
 
-from render_locales import APP_ID, LOCALES, ORIGIN, PAGES, ROOT, path
+from render_locales import APP_ID, CALCULATOR_CPP_ID, CAMPAIGN_PROVIDER, LOCALES, ORIGIN, PAGES, ROOT, path
+
+REGIONAL_DOWNLOADS = {
+    "ar-EG": ("eg", "privela-web-eg"),
+    "ar-SA": ("sa", "privela-web-sa"),
+    "ja": ("jp", "privela-web-jp"),
+    "zh-Hant": ("tw", "privela-web-tw"),
+}
 
 
 class Page(HTMLParser):
@@ -49,7 +56,7 @@ def verify(base):
         page = parse(url)
         expected = {key: path(key, topic) for key in LOCALES}
         assert page.attrs("html")[0]["lang"] == locale, url
-        assert page.attrs("html")[0].get("dir") == ("rtl" if locale == "ar-SA" else None), url
+        assert page.attrs("html")[0].get("dir") == ("rtl" if locale in {"ar-EG", "ar-SA"} else None), url
         assert [x["href"] for x in page.attrs("link", rel="canonical")] == [ORIGIN + url], url
         alternate = page.attrs("link", rel="alternate")
         assert len(alternate) == len(LOCALES) + 1, url
@@ -67,7 +74,21 @@ def verify(base):
         if not topic:
             assert "guides" in page.ids(), url
             assert all(path(locale, guide) in {x.get("href") for x in links} for guide in PAGES[1:]), url
-        assert any(f"/app/" in link.get("href", "") and f"id{APP_ID}" in link["href"] for link in links), url
+        apple_links = [
+            parts for link in links
+            if (parts := urlsplit(link.get("href", ""))).netloc == "apps.apple.com"
+            and f"id{APP_ID}" in parts.path
+        ]
+        assert apple_links, url
+        if locale in REGIONAL_DOWNLOADS:
+            country, campaign = REGIONAL_DOWNLOADS[locale]
+            expected_query = {"pt": [CAMPAIGN_PROVIDER], "ct": [campaign], "mt": ["8"]}
+            if topic in ("", "calculator-photo-vault"):
+                expected_query["ppid"] = [CALCULATOR_CPP_ID]
+            assert all(parts.scheme == "https" and parts.path == f"/{country}/app/id{APP_ID}"
+                       and parse_qs(parts.query) == expected_query for parts in apple_links), url
+        else:
+            assert all(not {"pt", "ct", "ppid"} & parse_qs(parts.query).keys() for parts in apple_links), url
         return page
 
     entries = [(locale, topic) for locale in LOCALES for topic in PAGES]

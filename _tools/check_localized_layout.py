@@ -12,6 +12,8 @@ import tempfile
 import threading
 from xml.etree import ElementTree
 
+from render_locales import LOCALES
+
 root = pathlib.Path(__file__).resolve().parents[1]
 paths = [node.text.split(".com",1)[1] for node in ElementTree.parse(root / "sitemap.xml").findall(".//{*}loc") if not node.text.endswith(".html")]
 chrome = os.environ.get("PRIVELA_CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
@@ -35,7 +37,7 @@ window.addEventListener('load', () => {
      path: frame.getAttribute('src'), width: frame.clientWidth,
      expectedHeight: frame.clientHeight, actual: view.innerWidth,
      direction: view.getComputedStyle(doc.body).direction,
-     overflow: doc.documentElement.scrollWidth - frame.clientWidth,
+     overflow: doc.documentElement.scrollWidth - doc.documentElement.clientWidth,
      headingLeft: bounds(h).left, headingRight: bounds(h).right,
      actionBottom: actions ? bounds(actions).bottom : 0,
      heroBottom: actions ? bounds(doc.querySelector('.hero')).bottom : 0,
@@ -71,12 +73,12 @@ with tempfile.TemporaryDirectory(prefix="privela-site-locales-qa-") as folder:
             assert len(rows) == len(paths)
             assert all(row["width"] == width and row["expectedHeight"] == height for row in rows), (width, height)
             for row in rows:
-                rtl = row["path"].startswith("/ar-sa/")
+                rtl = row["path"].startswith(("/ar-eg/", "/ar-sa/"))
                 checks = {
                     "direction": row["direction"] == ("rtl" if rtl else "ltr"),
                     "horizontal fit": row["overflow"] == 0 and row["actual"] == width and 0 <= row["headingLeft"] < row["headingRight"] <= width,
                     "header": row["headerHeight"] <= 76,
-                    "picker": row["menuBehavior"] and row["menuLinks"] == 10 and 0 <= row["pickerLeft"] < row["pickerRight"] <= width and row["pickerHeight"] >= 220 and row["toggleHeight"] >= 44,
+                    "picker": row["menuBehavior"] and row["menuLinks"] == len(LOCALES) and 0 <= row["pickerLeft"] < row["pickerRight"] <= width and row["pickerHeight"] >= 220 and row["toggleHeight"] >= 44,
                     "hero": row["actionBottom"] == 0 or row["actionBottom"] < row["heroBottom"] + 1,
                 }
                 failed = [name for name, passed in checks.items() if not passed]

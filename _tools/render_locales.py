@@ -6,10 +6,20 @@ import json
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://calculatorone.debug-anywhere.com"
 APP_ID = "6773389987"
+CALCULATOR_CPP_ID = "1d3f1a4d-ecc1-4893-8f64-69b732425aab"
+CAMPAIGN_PROVIDER = "123939731"
+CAMPAIGNS = {
+    "ar-EG": "privela-web-eg",
+    "ar-SA": "privela-web-sa",
+    "ja": "privela-web-jp",
+    "zh-Hant": "privela-web-tw",
+}
+RTL_LOCALES = {"ar-EG", "ar-SA"}
 GUIDES = {
     "calculator-photo-vault": ("calculator-lock", 1565),
     "import-live-photos": ("live-photo", 1565),
@@ -25,7 +35,8 @@ LOCALES = {
     "es-MX": ("Español (México)", "ES", "mx"),
     "pt-BR": ("Português (Brasil)", "PT", "br"),
     "de-DE": ("Deutsch", "DE", "de"),
-    "ar-SA": ("العربية", "العربية", "sa"),
+    "ar-SA": ("العربية (السعودية)", "العربية", "sa"),
+    "ar-EG": ("العربية (مصر)", "العربية", "eg"),
     "ru": ("Русский", "RU", "ru"),
 }
 
@@ -65,14 +76,21 @@ def picker(locale, page, label):
     )
 
 
-def store_url(locale):
+def store_url(locale, page):
     _, _, country = LOCALES[locale]
     region = f"/{country}" if country else ""
-    return f"https://apps.apple.com{region}/app/id{APP_ID}"
+    url = f"https://apps.apple.com{region}/app/id{APP_ID}"
+    if locale not in CAMPAIGNS:
+        return url
+    parameters = {"pt": CAMPAIGN_PROVIDER, "ct": CAMPAIGNS[locale], "mt": "8"}
+    if page in ("", "calculator-photo-vault"):
+        parameters["ppid"] = CALCULATOR_CPP_ID
+    return f"{url}?{urlencode(parameters)}"
 
 
-def store_link(locale, common):
-    return f'<a class="button primary store-button" href="{store_url(locale)}">{escape(common["download"])}</a>'
+def store_link(locale, page, common):
+    url = escape(store_url(locale, page), quote=True)
+    return f'<a class="button primary store-button" href="{url}">{escape(common["download"])}</a>'
 
 
 def store_note(data):
@@ -101,7 +119,7 @@ def document(locale, page, data, title, description, body):
     canonical = ORIGIN + path(locale, page)
     title = escape(f"{title} | Privela")
     description = escape(description)
-    direction = ' dir="rtl"' if locale == "ar-SA" else ""
+    direction = ' dir="rtl"' if locale in RTL_LOCALES else ""
     guides = path(locale) + "#guides"
     return f"""<!doctype html>
 <html lang="{locale}"{direction}>
@@ -154,7 +172,7 @@ def home(locale, data):
     <div class="hero-text">
       <h1>{escape(copy["title"])}</h1>
       <p class="hero-copy">{escape(copy["description"])}</p>
-      <div class="actions">{store_link(locale, common)}<a class="button" href="{path(locale, PAGES[1])}">{escape(copy["calculator_cta"])}</a></div>{availability}
+      <div class="actions">{store_link(locale, "", common)}<a class="button" href="{path(locale, PAGES[1])}">{escape(copy["calculator_cta"])}</a></div>{availability}
     </div>
     <div class="hero-visual"><figure class="phone one">{calculator}</figure><figure class="phone two">{albums}</figure></div>
   </div></section>
@@ -193,7 +211,7 @@ def guide_page(locale, key, data):
   <div class="guide-body">
     <div>
 {section_html}
-      <div class="guide-download">{store_link(locale, common)}{store_note(data)}</div>
+      <div class="guide-download">{store_link(locale, key, common)}{store_note(data)}</div>
       <nav class="guide-read" aria-label="{escape(common["guides"])}">{related}</nav>
     </div>
     <figure class="guide-figure">{photo}<figcaption>{escape(guide["caption"])}</figcaption></figure>
@@ -230,7 +248,9 @@ def render():
     outputs = {}
     for locale in LOCALES:
         if locale != "en":
-            data = json.loads((ROOT / "_locales" / f"{locale}.json").read_text())
+            # 埃及和沙特共用标准阿语文案，网址与下载归因按地区拆开。
+            content_locale = "ar-SA" if locale == "ar-EG" else locale
+            data = json.loads((ROOT / "_locales" / f"{content_locale}.json").read_text())
             if tuple(data["guides"]) != tuple(GUIDES):
                 raise ValueError(f"{locale} must contain all guides in order")
         for page in PAGES:

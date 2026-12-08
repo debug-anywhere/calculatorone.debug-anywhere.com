@@ -98,7 +98,11 @@ def store_note(data):
     return f'<p class="store-note">{escape(note)}</p>' if note else ""
 
 
-def image(asset, height, sizes, alt, *, priority=False):
+def image(asset, height, sizes, alt, *, locale=None, priority=False):
+    screenshot_locale = "ar-SA" if locale == "ar-EG" else locale
+    if screenshot_locale in {"ar-SA", "ja"} and asset in {"calculator-lock", "private-albums"}:
+        asset = f"{asset}-{screenshot_locale.lower()}"
+        height = 1560
     loading = 'fetchpriority="high"' if priority else 'loading="lazy"'
     return (
         f'<img src="/assets/seo/{asset}-360.jpg" srcset="/assets/seo/{asset}-360.jpg 360w, '
@@ -158,8 +162,8 @@ def home(locale, data):
     copy = data["home"]
     common = data["common"]
     sizes = "(max-width: 560px) 43vw, 280px"
-    calculator = image("calculator-lock", 1565, sizes, data["guides"][PAGES[1]]["caption"], priority=True)
-    albums = image("private-albums", 1560, sizes, copy["gallery_alt"])
+    calculator = image("calculator-lock", 1565, sizes, data["guides"][PAGES[1]]["caption"], locale=locale, priority=True)
+    albums = image("private-albums", 1560, sizes, copy["gallery_alt"], locale=locale)
     cards = "\n".join(
         f'      <a href="{path(locale, key)}"><strong>{escape(guide["label"])}</strong>'
         f'<span>{escape(guide["lead"])}</span></a>'
@@ -203,7 +207,7 @@ def guide_page(locale, key, data):
         f'<a href="{path(locale, other)}">{escape(article["label"])}</a>'
         for other, article in data["guides"].items() if other != key
     )
-    photo = image(asset, height, "(max-width: 560px) 66vw, 270px", "", priority=True)
+    photo = image(asset, height, "(max-width: 560px) 66vw, 270px", "", locale=locale, priority=True)
     section_html = "\n".join(sections)
     body = f"""<main class="guide shell">
 <article>

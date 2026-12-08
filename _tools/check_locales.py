@@ -70,6 +70,15 @@ def verify(base):
             (key, key, target): 1 for key, target in expected.items()
         }), url
         assert [link["href"] for link in menu if link.get("aria-current") == "page"] == [url], url
+        if locale in {"ar-EG", "ar-SA", "ja"} and topic in ("", "calculator-photo-vault"):
+            screenshot_slug = "ar-sa" if locale == "ar-EG" else locale.lower()
+            shots = ("calculator-lock", "private-albums") if not topic else ("calculator-lock",)
+            images = {img["src"]: img for img in page.attrs("img")}
+            for shot in shots:
+                stem = f"/assets/seo/{shot}-{screenshot_slug}"
+                image = images[f"{stem}-360.jpg"]
+                assert image["srcset"] == f"{stem}-360.jpg 360w, {stem}-720.jpg 720w", url
+                assert (image["width"], image["height"]) == ("720", "1560"), url
         links = page.attrs("a")
         if not topic:
             assert "guides" in page.ids(), url

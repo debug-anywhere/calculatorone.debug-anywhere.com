@@ -12,6 +12,7 @@
 | 上线后页面、sitemap 和资源返回 HTTP 200 | 为 `check_locales.py` 增加 `--base https://calculatorone.debug-anywhere.com` |
 | 门店地区可用性 | 用 Apple Lookup API 核对对应地区。简中页面保留地区提示，并链接 Apple 的通用 App Store 地址 |
 
+埃及和沙特共用阿语的 App 实拍。阿语和日语首页使用对应语言的计算器与私人空间截图，计算器指南沿用同语截图。每张图提供 360px 和 720px 两种尺寸。
 
 ## 官网下载归因
 

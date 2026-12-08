@@ -11,3 +11,5 @@
 | 5 种屏宽的页面边界、首屏按钮、语言菜单开合及 Arabic RTL | `python3 _tools/check_localized_layout.py`，可用 `PRIVELA_CHROME` 覆盖 Chrome 路径 |
 | 上线后页面、sitemap 和资源返回 HTTP 200 | 为 `check_locales.py` 增加 `--base https://calculatorone.debug-anywhere.com` |
 | 门店地区可用性 | 用 Apple Lookup API 核对对应地区。简中页面保留地区提示，并链接 Apple 的通用 App Store 地址 |
+
+阿语和日语首頁使用各自 App 的计算器和私人空间实拍，计算器指南沿用同语言的画面。每张图提供 360px 與 720px 的 JPEG，其他指南继续使用原素材。

@@ -83,6 +83,86 @@
           "Vergewissere dich, dass beide Geräte dasselbe WLAN nutzen und Zugriff auf das lokale Netzwerk haben. Alternativ kannst du ein verschlüsseltes Archiv verwenden."
         ]
       ]
+    },
+    "hide-photos-and-videos": {
+      "label": "Fotos und Videos auf dem iPhone mit PIN verstecken",
+      "title": "Fotos und Videos auf dem iPhone mit PIN verstecken",
+      "lead": "Schütze Fotos und Videos mit einer eigenen sechsstelligen PIN in einem verschlüsselten Tresor auf deinem Gerät.",
+      "caption": "Privates Fotoalbum in Privela",
+      "sections": [
+        [
+          "Fotos und Videos importieren",
+          [
+            "Öffne Privela, erstelle eine PIN und öffne ein Foto- oder Videoalbum.",
+            "Tippe auf + und wähle die gewünschten Elemente aus Fotos aus.",
+            "Prüfe die importierten Kopien, bevor du die Originale löschst."
+          ]
+        ],
+        [
+          "Werden die Originale in Fotos ausgeblendet?",
+          "Beim Import entsteht eine geschützte Kopie. Lösche das Original erst nach der Kontrolle; prüfe auch Zuletzt gelöscht, wenn du es dauerhaft entfernen willst."
+        ]
+      ]
+    },
+    "add-watermark-to-photos": {
+      "label": "Textwasserzeichen auf iPhone-Fotos hinzufügen",
+      "title": "Textwasserzeichen auf iPhone-Fotos hinzufügen",
+      "lead": "Passe Text, Farbe, Deckkraft und Winkel an und prüfe einzelne oder wiederholte Wasserzeichen in der Vorschau.",
+      "caption": "Wiederholtes Textwasserzeichen",
+      "sections": [
+        [
+          "Wasserzeichen hinzufügen und speichern",
+          [
+            "Öffne ein Foto in Privela, tippe auf Bearbeiten und wähle Wasserzeichen.",
+            "Gib den Text ein und passe Stil und Layout an. Wähle Wiederholen für ein Muster über dem Bild.",
+            "Tippe auf Fertig und speichere ein neues Foto, exportiere in Fotos oder bestätige das Ersetzen des Originals."
+          ]
+        ],
+        [
+          "Kann ich das Wasserzeichen später entfernen?",
+          "Ein neues Foto erhält das Original. Beim Ersetzen werden die Änderungen dauerhaft angewendet. Ein Wasserzeichen kann den Verwendungszweck kennzeichnen, verhindert aber weder Kopien noch Bearbeitung."
+        ]
+      ]
+    },
+    "remove-photo-location": {
+      "label": "GPS-Standortdaten aus iPhone-Fotos vor dem Teilen entfernen",
+      "title": "GPS-Standortdaten aus iPhone-Fotos vor dem Teilen entfernen",
+      "lead": "Teile eine Kopie ohne eingebettete Standortdaten und behalte das Original in Privela.",
+      "caption": "Fotovorschau in Privela",
+      "sections": [
+        [
+          "Standort prüfen und teilen",
+          [
+            "Öffne das Foto und tippe auf Info, um vorhandene GPS-Koordinaten zu prüfen.",
+            "Öffne das Mehr-Menü und wähle Ohne Standort teilen.",
+            "Lies gegebenenfalls den Hinweis zur Konvertierung und wähle das Ziel im iOS-Teilen-Menü."
+          ]
+        ],
+        [
+          "Ändert sich das Original?",
+          "Der Export ist eine eigene Kopie. Live Photos, animierte oder HDR-Bilder erfordern unter Umständen die Bestätigung eines Standbilds. Sichtbare Orte oder Texte können weiterhin den Standort verraten."
+        ]
+      ]
+    },
+    "offline-photo-vault": {
+      "label": "Einen privaten Foto-Tresor offline auf dem iPhone nutzen",
+      "title": "Einen privaten Foto-Tresor offline auf dem iPhone nutzen",
+      "lead": "Speichere Fotos, Videos und Dateien verschlüsselt auf deinem Gerät, ohne ein Privela-Konto zu erstellen.",
+      "caption": "Private Alben auf dem Gerät",
+      "sections": [
+        [
+          "Lokalen Tresor einrichten",
+          [
+            "Erstelle eine sechsstellige PIN und entsperre den Tresor.",
+            "Importiere Fotos und Dateien und ordne sie in Alben oder Ordnern.",
+            "Sperre die App und gib die PIN erneut ein, um auf gespeicherte Inhalte zuzugreifen."
+          ]
+        ],
+        [
+          "Was passiert beim Gerätewechsel?",
+          "Privela erstellt keine automatische Sicherung. Mit Pro kannst du verschlüsselte Archive exportieren und den Tresor übertragen. Empfangen und Wiederherstellen sind kostenlos. Prüfe deine Sicherung, bevor du das alte Gerät löschst."
+        ]
+      ]
     }
   }
 }

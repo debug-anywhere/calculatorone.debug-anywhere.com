@@ -6,14 +6,40 @@ import json
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://calculatorone.debug-anywhere.com"
 APP_ID = "6773389987"
+CALCULATOR_CPP_ID = "1d3f1a4d-ecc1-4893-8f64-69b732425aab"
+LIVE_CPP_ID = "1567bd72-09d2-46ec-8ae3-8d2e8888960e"
+OFFLINE_CPP_ID = "719dbbf9-5b30-448e-9c52-6f6c23c82a60"
+TOPIC_CAMPAIGNS = {
+    "calculator-photo-vault": "privela-web-calculator",
+    "import-live-photos": "privela-web-live",
+    "transfer-private-vault": "privela-web-transfer",
+    "hide-photos-and-videos": "privela-web-hide",
+    "add-watermark-to-photos": "privela-web-watermark",
+    "remove-photo-location": "privela-web-gps",
+    "offline-photo-vault": "privela-web-offline",
+}
+CALCULATOR_LOCALES = {"en", "ja", "ar-SA", "ar-EG", "zh-Hant"}
+CAMPAIGN_PROVIDER = "123939731"
+CAMPAIGNS = {
+    "ar-EG": "privela-web-eg",
+    "ar-SA": "privela-web-sa",
+    "ja": "privela-web-jp",
+    "zh-Hant": "privela-web-tw",
+}
+RTL_LOCALES = {"ar-EG", "ar-SA"}
 GUIDES = {
     "calculator-photo-vault": ("calculator-lock", 1565),
     "import-live-photos": ("live-photo", 1565),
     "transfer-private-vault": ("import-options", 1560),
+    "hide-photos-and-videos": ("private-albums", 1560),
+    "add-watermark-to-photos": ("watermark", 1560),
+    "remove-photo-location": ("photo-detail", 1560),
+    "offline-photo-vault": ("private-albums", 1560),
 }
 PAGES = ("", *GUIDES)
 LOCALES = {
@@ -25,7 +51,8 @@ LOCALES = {
     "es-MX": ("Español (México)", "ES", "mx"),
     "pt-BR": ("Português (Brasil)", "PT", "br"),
     "de-DE": ("Deutsch", "DE", "de"),
-    "ar-SA": ("العربية", "العربية", "sa"),
+    "ar-SA": ("العربية (السعودية)", "العربية", "sa"),
+    "ar-EG": ("العربية (مصر)", "العربية", "eg"),
     "ru": ("Русский", "RU", "ru"),
 }
 
@@ -65,14 +92,24 @@ def picker(locale, page, label):
     )
 
 
-def store_url(locale):
+def store_url(locale, page):
     _, _, country = LOCALES[locale]
     region = f"/{country}" if country else ""
-    return f"https://apps.apple.com{region}/app/id{APP_ID}"
+    url = f"https://apps.apple.com{region}/app/id{APP_ID}"
+    campaign = TOPIC_CAMPAIGNS[page] if page else CAMPAIGNS.get(locale, "privela-web-home")
+    parameters = {"pt": CAMPAIGN_PROVIDER, "ct": campaign, "mt": "8"}
+    if page in ("", "calculator-photo-vault") and locale in CALCULATOR_LOCALES:
+        parameters["ppid"] = CALCULATOR_CPP_ID
+    elif locale == "en" and page == "import-live-photos":
+        parameters["ppid"] = LIVE_CPP_ID
+    elif locale == "en" and page in {"transfer-private-vault", "hide-photos-and-videos", "offline-photo-vault"}:
+        parameters["ppid"] = OFFLINE_CPP_ID
+    return f"{url}?{urlencode(parameters)}"
 
 
-def store_link(locale, common):
-    return f'<a class="button primary store-button" href="{store_url(locale)}">{escape(common["download"])}</a>'
+def store_link(locale, page, common):
+    url = escape(store_url(locale, page), quote=True)
+    return f'<a class="button primary store-button" href="{url}">{escape(common["download"])}</a>'
 
 
 def store_note(data):
@@ -81,8 +118,15 @@ def store_note(data):
 
 
 def image(asset, height, sizes, alt, *, locale=None, priority=False):
-    if locale in {"ar-SA", "ja"} and asset in {"calculator-lock", "private-albums"}:
-        asset = f"{asset}-{locale.lower()}"
+    screenshot_locale = "ar-SA" if locale == "ar-EG" else locale
+    if screenshot_locale in {"ar-SA", "ja"} and asset in {"calculator-lock", "private-albums"}:
+        asset = f"{asset}-{screenshot_locale.lower()}"
+        height = 1560
+    if asset == "watermark":
+        asset = f"watermark-{screenshot_locale.lower()}"
+        height = 1560
+    if asset == "photo-detail" and screenshot_locale == "ar-SA":
+        asset = "photo-detail-ar-sa"
         height = 1560
     loading = 'fetchpriority="high"' if priority else 'loading="lazy"'
     return (
@@ -99,12 +143,25 @@ def common_footer(common):
 </div></footer>"""
 
 
+def structured_data(locale, page, title, description):
+    url = ORIGIN + path(locale, page)
+    fields = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": title, "description": description,
+         "inLanguage": locale, "mainEntityOfPage": url,
+         "author": {"@type": "Organization", "name": "Privela", "url": ORIGIN + "/"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Privela", "item": ORIGIN + path(locale)},
+            {"@type": "ListItem", "position": 2, "name": title, "item": url}]}]}
+    return '  <script type="application/ld+json">' + json.dumps(fields, ensure_ascii=False).replace("<", "\\u003c") + '</script>\n'
+
+
 def document(locale, page, data, title, description, body):
     common = data["common"]
     canonical = ORIGIN + path(locale, page)
+    schema = structured_data(locale, page, title, description) if page else ""
     title = escape(f"{title} | Privela")
     description = escape(description)
-    direction = ' dir="rtl"' if locale == "ar-SA" else ""
+    direction = ' dir="rtl"' if locale in RTL_LOCALES else ""
     guides = path(locale) + "#guides"
     return f"""<!doctype html>
 <html lang="{locale}"{direction}>
@@ -123,7 +180,7 @@ def document(locale, page, data, title, description, body):
   <meta name="apple-itunes-app" content="app-id={APP_ID}">
   <link rel="icon" href="/assets/seo/icon.png">
   <link rel="stylesheet" href="/styles.css">
-</head>
+{schema}</head>
 <body>
 <header class="site-header"><div class="nav shell">
   <a class="brand" href="{path(locale)}"><img src="/assets/seo/icon.png" width="34" height="34" alt="">Privela</a>
@@ -157,7 +214,7 @@ def home(locale, data):
     <div class="hero-text">
       <h1>{escape(copy["title"])}</h1>
       <p class="hero-copy">{escape(copy["description"])}</p>
-      <div class="actions">{store_link(locale, common)}<a class="button" href="{path(locale, PAGES[1])}">{escape(copy["calculator_cta"])}</a></div>{availability}
+      <div class="actions">{store_link(locale, "", common)}<a class="button" href="{path(locale, PAGES[1])}">{escape(copy["calculator_cta"])}</a></div>{availability}
     </div>
     <div class="hero-visual"><figure class="phone one">{calculator}</figure><figure class="phone two">{albums}</figure></div>
   </div></section>
@@ -188,7 +245,7 @@ def guide_page(locale, key, data):
         f'<a href="{path(locale, other)}">{escape(article["label"])}</a>'
         for other, article in data["guides"].items() if other != key
     )
-    photo = image(asset, height, "(max-width: 560px) 66vw, 270px", "", locale=locale, priority=True)
+    photo = image(asset, height, "(max-width: 560px) 66vw, 270px", guide["caption"], locale=locale, priority=True)
     section_html = "\n".join(sections)
     body = f"""<main class="guide shell">
 <article>
@@ -196,7 +253,7 @@ def guide_page(locale, key, data):
   <div class="guide-body">
     <div>
 {section_html}
-      <div class="guide-download">{store_link(locale, common)}{store_note(data)}</div>
+      <div class="guide-download">{store_link(locale, key, common)}{store_note(data)}</div>
       <nav class="guide-read" aria-label="{escape(common["guides"])}">{related}</nav>
     </div>
     <figure class="guide-figure">{photo}<figcaption>{escape(guide["caption"])}</figcaption></figure>
@@ -206,7 +263,7 @@ def guide_page(locale, key, data):
     return document(locale, key, data, guide["title"], guide["lead"], body)
 
 
-def english_metadata(page, source):
+def english_metadata(page, source, data):
     """Refresh only the shared navigation and SEO blocks in the English pages."""
     source, count = re.subn(
         r'(  <link rel="canonical"[^\n]+>\n)(?:  <link rel="alternate"[^\n]+>\n)*',
@@ -226,20 +283,38 @@ def english_metadata(page, source):
     if page:
         source = source.replace('class="guide-nav"><a href="/guides/calculator-photo-vault/">',
                                 'class="guide-nav"><a href="/#guides">')
+    # The English home and original three guides keep their hand-written content.
+    source = re.sub(r'href="https://apps\.apple\.com/[^" ]*id6773389987[^" ]*"',
+                    f'href="{escape(store_url("en", page), quote=True)}"', source)
+    if page:
+        related = "".join(f'<a href="{path("en", key)}">{escape(guide["label"])}</a>'
+                          for key, guide in data["guides"].items() if key != page)
+        source = re.sub(r'<nav class="guide-read"[^>]*>.*?</nav>',
+                        f'<nav class="guide-read" aria-label="Guides">{related}</nav>', source, flags=re.S)
+        title = re.search(r'<h1>(.*?)</h1>', source, re.S)[1]
+        description = re.search(r'<meta name="description" content="([^"]*)">', source)[1]
+        source = re.sub(r'  <script type="application/ld\+json">[^\n]*</script>\n', '', source)
+        source = source.replace('</head>', structured_data("en", page, title, description) + '</head>', 1)
+    else:
+        cards = "\n".join(f'        <a href="{path("en", key)}"><strong>{escape(guide["label"])}</strong><span>{escape(guide["lead"])}</span></a>'
+                          for key, guide in data["guides"].items())
+        source = re.sub(r'(<div class="guide-grid">).*?(</div>)',
+                        lambda match: match[1] + "\n" + cards + "\n      " + match[2], source, count=1, flags=re.S)
     return source
 
 
 def render():
     outputs = {}
     for locale in LOCALES:
-        if locale != "en":
-            data = json.loads((ROOT / "_locales" / f"{locale}.json").read_text())
-            if tuple(data["guides"]) != tuple(GUIDES):
-                raise ValueError(f"{locale} must contain all guides in order")
+        # 埃及和沙特共用标准阿语文案，网址与下载归因按地区拆开。
+        content_locale = "ar-SA" if locale == "ar-EG" else locale
+        data = json.loads((ROOT / "_locales" / f"{content_locale}.json").read_text())
+        if tuple(data["guides"]) != tuple(GUIDES):
+            raise ValueError(f"{locale} must contain all guides in order")
         for page in PAGES:
             destination = ROOT / path(locale, page).lstrip("/") / "index.html"
-            if locale == "en":
-                output = english_metadata(page, destination.read_text())
+            if locale == "en" and page in ("", "calculator-photo-vault", "import-live-photos", "transfer-private-vault"):
+                output = english_metadata(page, destination.read_text(), data)
             else:
                 output = guide_page(locale, page, data) if page else home(locale, data)
             outputs[destination] = output

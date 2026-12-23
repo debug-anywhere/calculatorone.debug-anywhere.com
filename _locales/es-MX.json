@@ -83,6 +83,86 @@
           "Comprueba que estén conectados a la misma red Wi‑Fi y que ambos tengan permiso para acceder a la red local. También puedes transferir tus datos con un archivo cifrado."
         ]
       ]
+    },
+    "hide-photos-and-videos": {
+      "label": "Cómo ocultar fotos y videos en iPhone con contraseña",
+      "title": "Cómo ocultar fotos y videos en iPhone con contraseña",
+      "lead": "Protege tus fotos y videos con un PIN de seis dígitos en una bóveda cifrada en tu dispositivo.",
+      "caption": "Álbum privado de Privela",
+      "sections": [
+        [
+          "Importa tus fotos y videos",
+          [
+            "Abre Privela, crea tu PIN y elige un álbum de fotos o videos.",
+            "Toca + y selecciona los elementos que quieras importar desde Fotos.",
+            "Comprueba que los elementos importados se abren antes de decidir si borras los originales."
+          ]
+        ],
+        [
+          "¿También se oculta el original en Fotos?",
+          "Se crea una copia protegida. Borra el original solo después de comprobarla; revisa Eliminado recientemente si quieres quitarlo de forma permanente."
+        ]
+      ]
+    },
+    "add-watermark-to-photos": {
+      "label": "Cómo agregar una marca de agua de texto a fotos en iPhone",
+      "title": "Cómo agregar una marca de agua de texto a fotos en iPhone",
+      "lead": "Personaliza el texto, color, opacidad y ángulo. Previsualiza una marca de agua individual o repetida.",
+      "caption": "Marca de agua de texto repetida",
+      "sections": [
+        [
+          "Agrega y guarda la marca de agua",
+          [
+            "Abre una foto en Privela, toca Editar y elige Marca de agua.",
+            "Escribe el texto, ajusta el estilo y la distribución. Selecciona Repetir para cubrir la imagen.",
+            "Toca Listo y elige guardar como foto nueva, guardar en Fotos o confirma reemplazar el original."
+          ]
+        ],
+        [
+          "¿Puedo quitar la marca de agua después?",
+          "Guardar una foto nueva conserva el original. Reemplazarlo aplica las ediciones de forma permanente. Una marca indica el uso previsto, pero no impide copiar o modificar la imagen."
+        ]
+      ]
+    },
+    "remove-photo-location": {
+      "label": "Cómo quitar la ubicación GPS de fotos en iPhone antes de compartir",
+      "title": "Cómo quitar la ubicación GPS de fotos en iPhone antes de compartir",
+      "lead": "Comparte una copia sin datos de ubicación incrustados y conserva el original en Privela.",
+      "caption": "Vista previa de fotos en Privela",
+      "sections": [
+        [
+          "Consulta la ubicación y comparte",
+          [
+            "Abre la foto y toca Información para ver las coordenadas si existen.",
+            "Abre el menú Más y selecciona Compartir sin ubicación.",
+            "Revisa el aviso de conversión si aparece y elige un destino en la hoja de compartir de iOS."
+          ]
+        ],
+        [
+          "¿Cambia el original?",
+          "Se exporta una copia aparte. Las Live Photos, imágenes animadas o HDR pueden requerir confirmar una versión estática. Los lugares o textos visibles aún pueden revelar dónde se tomó la foto."
+        ]
+      ]
+    },
+    "offline-photo-vault": {
+      "label": "Cómo usar una bóveda de fotos sin internet en iPhone",
+      "title": "Cómo usar una bóveda de fotos sin internet en iPhone",
+      "lead": "Guarda fotos, videos y archivos cifrados en tu dispositivo sin crear una cuenta de Privela.",
+      "caption": "Álbumes privados en el dispositivo",
+      "sections": [
+        [
+          "Configura tu bóveda local",
+          [
+            "Crea un PIN de seis dígitos y abre tu bóveda.",
+            "Importa fotos o archivos y organízalos en álbumes o carpetas.",
+            "Bloquea la app y vuelve a ingresar tu PIN para abrir los elementos guardados."
+          ]
+        ],
+        [
+          "¿Qué pasa cuando cambio de teléfono?",
+          "Privela no respalda la bóveda automáticamente. Pro permite exportar archivos cifrados y enviar una migración; recibir y restaurar es gratis. Verifica tu respaldo antes de borrar el teléfono anterior."
+        ]
+      ]
     }
   }
 }

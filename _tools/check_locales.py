@@ -6,11 +6,18 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from html.parser import HTMLParser
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from urllib.request import urlopen
 from xml.etree import ElementTree
 
-from render_locales import APP_ID, LOCALES, ORIGIN, PAGES, ROOT, path
+from render_locales import APP_ID, CAMPAIGN_PROVIDER, LOCALES, ORIGIN, PAGES, ROOT, path
+
+REGIONAL_DOWNLOADS = {
+    "ar-EG": ("eg", "privela-web-eg"),
+    "ar-SA": ("sa", "privela-web-sa"),
+    "ja": ("jp", "privela-web-jp"),
+    "zh-Hant": ("tw", "privela-web-tw"),
+}
 
 
 class Page(HTMLParser):
@@ -49,7 +56,7 @@ def verify(base):
         page = parse(url)
         expected = {key: path(key, topic) for key in LOCALES}
         assert page.attrs("html")[0]["lang"] == locale, url
-        assert page.attrs("html")[0].get("dir") == ("rtl" if locale == "ar-SA" else None), url
+        assert page.attrs("html")[0].get("dir") == ("rtl" if locale in {"ar-EG", "ar-SA"} else None), url
         assert [x["href"] for x in page.attrs("link", rel="canonical")] == [ORIGIN + url], url
         alternate = page.attrs("link", rel="alternate")
         assert len(alternate) == len(LOCALES) + 1, url
@@ -63,11 +70,12 @@ def verify(base):
             (key, key, target): 1 for key, target in expected.items()
         }), url
         assert [link["href"] for link in menu if link.get("aria-current") == "page"] == [url], url
-        if locale in {"ar-SA", "ja"} and topic in ("", "calculator-photo-vault"):
+        if locale in {"ar-EG", "ar-SA", "ja"} and topic in ("", "calculator-photo-vault"):
+            screenshot_slug = "ar-sa" if locale == "ar-EG" else locale.lower()
             shots = ("calculator-lock", "private-albums") if not topic else ("calculator-lock",)
             images = {img["src"]: img for img in page.attrs("img")}
             for shot in shots:
-                stem = f"/assets/seo/{shot}-{locale.lower()}"
+                stem = f"/assets/seo/{shot}-{screenshot_slug}"
                 image = images[f"{stem}-360.jpg"]
                 assert image["srcset"] == f"{stem}-360.jpg 360w, {stem}-720.jpg 720w", url
                 assert (image["width"], image["height"]) == ("720", "1560"), url
@@ -75,7 +83,36 @@ def verify(base):
         if not topic:
             assert "guides" in page.ids(), url
             assert all(path(locale, guide) in {x.get("href") for x in links} for guide in PAGES[1:]), url
-        assert any(f"/app/" in link.get("href", "") and f"id{APP_ID}" in link["href"] for link in links), url
+        apple_links = [
+            parts for link in links
+            if (parts := urlsplit(link.get("href", ""))).netloc == "apps.apple.com"
+            and f"id{APP_ID}" in parts.path
+        ]
+        assert apple_links, url
+        country = LOCALES[locale][2]
+        topic_campaigns = {
+            "calculator-photo-vault": "privela-web-calculator",
+            "import-live-photos": "privela-web-live",
+            "transfer-private-vault": "privela-web-transfer",
+            "hide-photos-and-videos": "privela-web-hide",
+            "add-watermark-to-photos": "privela-web-watermark",
+            "remove-photo-location": "privela-web-gps",
+            "offline-photo-vault": "privela-web-offline",
+        }
+        campaign = topic_campaigns[topic] if topic else REGIONAL_DOWNLOADS.get(locale, (country, "privela-web-home"))[1]
+        expected_query = {"pt": [CAMPAIGN_PROVIDER], "ct": [campaign], "mt": ["8"]}
+        if topic in ("", "calculator-photo-vault") and locale in {"en", "ja", "ar-SA", "ar-EG", "zh-Hant"}:
+            expected_query["ppid"] = ["1d3f1a4d-ecc1-4893-8f64-69b732425aab"]
+        if locale == "en" and topic == "import-live-photos":
+            expected_query["ppid"] = ["1567bd72-09d2-46ec-8ae3-8d2e8888960e"]
+        if locale == "en" and topic in {"transfer-private-vault", "hide-photos-and-videos", "offline-photo-vault"}:
+            expected_query["ppid"] = ["719dbbf9-5b30-448e-9c52-6f6c23c82a60"]
+        expected_path = f"/{country}/app/id{APP_ID}" if country else f"/app/id{APP_ID}"
+        assert all(parts.scheme == "https" and parts.path == expected_path
+                   and parse_qs(parts.query) == expected_query for parts in apple_links), url
+        if topic:
+            assert len(page.attrs("script", type="application/ld+json")) == 1, url
+            assert all(path(locale, guide) in {x.get("href") for x in links} for guide in PAGES[1:] if guide != topic), url
         return page
 
     entries = [(locale, topic) for locale in LOCALES for topic in PAGES]

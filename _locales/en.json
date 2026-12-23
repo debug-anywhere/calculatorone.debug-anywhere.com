@@ -1,0 +1,106 @@
+{
+  "common": {
+    "language": "Language",
+    "guides": "Guides",
+    "support": "Support",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "download": "Download on the App Store",
+    "backup": "Encrypted archive export and restore"
+  },
+  "home": {},
+  "guides": {
+    "calculator-photo-vault": {
+      "label": "Lock photos with a separate PIN",
+      "lead": "Set up and use the calculator start screen."
+    },
+    "import-live-photos": {
+      "label": "Keep Live Photos moving",
+      "lead": "Import Live Photos and check that they play."
+    },
+    "transfer-private-vault": {
+      "label": "Move your vault to a new iPhone",
+      "lead": "Send and receive over trusted Wi-Fi."
+    },
+    "hide-photos-and-videos": {
+      "label": "How to hide photos and videos on iPhone with a passcode",
+      "title": "How to hide photos and videos on iPhone with a passcode",
+      "lead": "Keep private photos and videos behind a separate six-digit PIN in an encrypted on-device vault.",
+      "caption": "Private photo album in Privela",
+      "sections": [
+        [
+          "Import photos and videos",
+          [
+            "Open Privela, create a PIN and open a Photos or Videos album.",
+            "Tap +, choose the Photos import option and select your media.",
+            "Open the imported items to verify them before deciding whether to delete the originals."
+          ]
+        ],
+        [
+          "Does importing hide the originals in Apple Photos?",
+          "Import creates a protected copy. Remove the source from Apple Photos only after checking that your copy opens; check Recently Deleted if you choose to remove it permanently."
+        ]
+      ]
+    },
+    "add-watermark-to-photos": {
+      "label": "How to add a text watermark to photos on iPhone",
+      "title": "How to add a text watermark to photos on iPhone",
+      "lead": "Add custom text, choose a color, adjust opacity and angle, and preview a single watermark or a repeated pattern.",
+      "caption": "Repeated text watermark in the photo editor",
+      "sections": [
+        [
+          "Add and save a watermark",
+          [
+            "Open a photo in Privela, tap Edit, then Watermark.",
+            "Enter text, adjust Style and Layout, and check the live preview. Choose Repeat to cover the image with a pattern.",
+            "Tap Done and choose Save as New Photo, Save to Photos or confirm Replace Original."
+          ]
+        ],
+        [
+          "Can I remove a watermark later?",
+          "Saving as a new photo keeps your original. Replace Original permanently applies the edits to the vault photo. A watermark can communicate intended use but cannot prevent copying or image manipulation."
+        ]
+      ]
+    },
+    "remove-photo-location": {
+      "label": "How to remove GPS location from iPhone photos before sharing",
+      "title": "How to remove GPS location from iPhone photos before sharing",
+      "lead": "Share a saved photo without its embedded location information while retaining the original in Privela.",
+      "caption": "Photo preview in Privela",
+      "sections": [
+        [
+          "Check and share",
+          [
+            "Open a photo, then tap Info to see capture coordinates when present.",
+            "Open the More menu and select Share Without Location.",
+            "Review any conversion prompt and choose the destination in the iOS share sheet."
+          ]
+        ],
+        [
+          "Will this modify my original?",
+          "The location-free export is a separate copy. Live, animated or HDR photos may require confirmation to share a still version. Visible landmarks or text can still reveal a location."
+        ]
+      ]
+    },
+    "offline-photo-vault": {
+      "label": "How to keep a private photo vault offline on iPhone",
+      "title": "How to keep a private photo vault offline on iPhone",
+      "lead": "Store photos, videos and files in an encrypted vault on your device without creating a Privela account.",
+      "caption": "On-device private albums",
+      "sections": [
+        [
+          "Set up local storage",
+          [
+            "Create a six-digit PIN and unlock your vault.",
+            "Import photos or files and organize them into albums or folders.",
+            "Lock the app and reopen it with your PIN to access your stored items."
+          ]
+        ],
+        [
+          "What happens when I change phones?",
+          "Local vault content is not automatically backed up by Privela. Use encrypted archive export or device migration to send a vault with Pro; receiving and restoring are free. Keep a verified backup before erasing the old phone."
+        ]
+      ]
+    }
+  }
+}

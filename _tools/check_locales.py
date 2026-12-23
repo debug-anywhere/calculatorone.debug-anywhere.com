@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from urllib.request import urlopen
 from xml.etree import ElementTree
 
-from render_locales import APP_ID, CALCULATOR_CPP_ID, CAMPAIGN_PROVIDER, LOCALES, ORIGIN, PAGES, ROOT, path
+from render_locales import APP_ID, CAMPAIGN_PROVIDER, LOCALES, ORIGIN, PAGES, ROOT, path
 
 REGIONAL_DOWNLOADS = {
     "ar-EG": ("eg", "privela-web-eg"),
@@ -89,15 +89,30 @@ def verify(base):
             and f"id{APP_ID}" in parts.path
         ]
         assert apple_links, url
-        if locale in REGIONAL_DOWNLOADS:
-            country, campaign = REGIONAL_DOWNLOADS[locale]
-            expected_query = {"pt": [CAMPAIGN_PROVIDER], "ct": [campaign], "mt": ["8"]}
-            if topic in ("", "calculator-photo-vault"):
-                expected_query["ppid"] = [CALCULATOR_CPP_ID]
-            assert all(parts.scheme == "https" and parts.path == f"/{country}/app/id{APP_ID}"
-                       and parse_qs(parts.query) == expected_query for parts in apple_links), url
-        else:
-            assert all(not {"pt", "ct", "ppid"} & parse_qs(parts.query).keys() for parts in apple_links), url
+        country = LOCALES[locale][2]
+        topic_campaigns = {
+            "calculator-photo-vault": "privela-web-calculator",
+            "import-live-photos": "privela-web-live",
+            "transfer-private-vault": "privela-web-transfer",
+            "hide-photos-and-videos": "privela-web-hide",
+            "add-watermark-to-photos": "privela-web-watermark",
+            "remove-photo-location": "privela-web-gps",
+            "offline-photo-vault": "privela-web-offline",
+        }
+        campaign = topic_campaigns[topic] if topic else REGIONAL_DOWNLOADS.get(locale, (country, "privela-web-home"))[1]
+        expected_query = {"pt": [CAMPAIGN_PROVIDER], "ct": [campaign], "mt": ["8"]}
+        if topic in ("", "calculator-photo-vault") and locale in {"en", "ja", "ar-SA", "ar-EG", "zh-Hant"}:
+            expected_query["ppid"] = ["1d3f1a4d-ecc1-4893-8f64-69b732425aab"]
+        if locale == "en" and topic == "import-live-photos":
+            expected_query["ppid"] = ["1567bd72-09d2-46ec-8ae3-8d2e8888960e"]
+        if locale == "en" and topic in {"transfer-private-vault", "hide-photos-and-videos", "offline-photo-vault"}:
+            expected_query["ppid"] = ["719dbbf9-5b30-448e-9c52-6f6c23c82a60"]
+        expected_path = f"/{country}/app/id{APP_ID}" if country else f"/app/id{APP_ID}"
+        assert all(parts.scheme == "https" and parts.path == expected_path
+                   and parse_qs(parts.query) == expected_query for parts in apple_links), url
+        if topic:
+            assert len(page.attrs("script", type="application/ld+json")) == 1, url
+            assert all(path(locale, guide) in {x.get("href") for x in links} for guide in PAGES[1:] if guide != topic), url
         return page
 
     entries = [(locale, topic) for locale in LOCALES for topic in PAGES]

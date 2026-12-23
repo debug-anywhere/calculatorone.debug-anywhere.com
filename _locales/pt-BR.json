@@ -83,6 +83,86 @@
           "Verifique se ambos estão na mesma rede Wi‑Fi e se o acesso à rede local está permitido nos dois. Como alternativa, use um arquivo criptografado."
         ]
       ]
+    },
+    "hide-photos-and-videos": {
+      "label": "Como esconder fotos e vídeos no iPhone com senha",
+      "title": "Como esconder fotos e vídeos no iPhone com senha",
+      "lead": "Proteja fotos e vídeos com um PIN de seis dígitos em um cofre criptografado no dispositivo.",
+      "caption": "Álbum privado no Privela",
+      "sections": [
+        [
+          "Importe fotos e vídeos",
+          [
+            "Abra o Privela, crie um PIN e acesse um álbum de fotos ou vídeos.",
+            "Toque em + e selecione os itens que deseja importar do app Fotos.",
+            "Confira se as cópias importadas abrem antes de decidir excluir os originais."
+          ]
+        ],
+        [
+          "A importação esconde os originais no app Fotos?",
+          "Uma cópia protegida é criada. Exclua os originais somente após conferir as cópias; verifique Apagados se quiser removê-los permanentemente."
+        ]
+      ]
+    },
+    "add-watermark-to-photos": {
+      "label": "Como colocar marca-d’água de texto em fotos no iPhone",
+      "title": "Como colocar marca-d’água de texto em fotos no iPhone",
+      "lead": "Personalize o texto, cor, opacidade e ângulo e veja a prévia de uma marca individual ou repetida.",
+      "caption": "Marca-d’água de texto repetida",
+      "sections": [
+        [
+          "Adicione e salve a marca-d’água",
+          [
+            "Abra uma foto no Privela, toque em Editar e selecione Marca-d’água.",
+            "Digite o texto, ajuste estilo e layout. Escolha Repetir para distribuir o texto pela imagem.",
+            "Toque em Concluído e escolha salvar como nova foto, salvar em Fotos ou confirme substituir o original."
+          ]
+        ],
+        [
+          "Posso remover a marca-d’água depois?",
+          "Salvar como nova foto mantém o original. A substituição aplica as edições permanentemente. A marca pode indicar a finalidade da imagem, mas não impede cópias ou alterações."
+        ]
+      ]
+    },
+    "remove-photo-location": {
+      "label": "Como remover a localização GPS de fotos do iPhone antes de compartilhar",
+      "title": "Como remover a localização GPS de fotos do iPhone antes de compartilhar",
+      "lead": "Compartilhe uma cópia sem localização incorporada e preserve a foto original no Privela.",
+      "caption": "Prévia de foto no Privela",
+      "sections": [
+        [
+          "Confira a localização e compartilhe",
+          [
+            "Abra uma foto e toque em Informações para ver as coordenadas, se disponíveis.",
+            "Abra o menu Mais e selecione Compartilhar sem localização.",
+            "Leia o aviso de conversão, se aparecer, e escolha o destino no compartilhamento do iOS."
+          ]
+        ],
+        [
+          "Isso altera o original?",
+          "A exportação cria uma cópia. Live Photos, imagens animadas ou HDR podem exigir confirmação para compartilhar uma imagem estática. Locais ou textos visíveis ainda podem revelar a localização."
+        ]
+      ]
+    },
+    "offline-photo-vault": {
+      "label": "Como usar um cofre de fotos offline no iPhone",
+      "title": "Como usar um cofre de fotos offline no iPhone",
+      "lead": "Guarde fotos, vídeos e arquivos em um cofre criptografado no dispositivo sem criar uma conta Privela.",
+      "caption": "Álbuns privados no dispositivo",
+      "sections": [
+        [
+          "Configure o cofre local",
+          [
+            "Crie um PIN de seis dígitos e desbloqueie o cofre.",
+            "Importe fotos e arquivos e organize em álbuns ou pastas.",
+            "Bloqueie o app e digite o PIN novamente para acessar os itens salvos."
+          ]
+        ],
+        [
+          "E ao trocar de celular?",
+          "O Privela não faz backup automático do cofre. O Pro permite exportar arquivos criptografados e enviar a migração; receber e restaurar é grátis. Confira seu backup antes de apagar o celular antigo."
+        ]
+      ]
     }
   }
 }
